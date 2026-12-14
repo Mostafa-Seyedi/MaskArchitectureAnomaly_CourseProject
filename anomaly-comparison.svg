@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="418" viewBox="0 0 1080 418" role="img" aria-labelledby="title description">
+  <title id="title">Pixel-level average precision on five road anomaly validation sets</title>
+  <desc id="description">Both models use one minus the maximum softmax probability as the anomaly score. On RoadObstacle21, ERFNet scores 2.71% and EoMT scores 84.27%. On RoadAnomaly21, ERFNet scores 29.10% and EoMT scores 69.60%. On Road Anomaly, ERFNet scores 12.42% and EoMT scores 67.97%. On Fishyscapes Static, ERFNet scores 7.47% and EoMT scores 62.36%. On Fishyscapes Lost &amp; Found, ERFNet scores 1.75% and EoMT scores 16.85%.</desc>
+  <rect width="1080" height="418" fill="#f6f9fc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#16304b">
+    <text x="32" y="46" font-weight="700" font-size="29">Pixel-level average precision</text>
+    <text x="1047" y="44" text-anchor="end" font-size="20" fill="#476079">MSP scoring · Higher is better</text>
+    <path d="M32 68H1048" stroke="#c5d4df" stroke-width="1.5"/>
+    <text x="32" y="107" fill="#476079" font-size="19">Validation set</text>
+    <g font-size="18" text-anchor="middle" fill="#476079">
+      <text x="334" y="107">0%</text>
+      <text x="449" y="107">25%</text>
+      <text x="564" y="107">50%</text>
+      <text x="679" y="107">75%</text>
+      <text x="794" y="107">100%</text>
+    </g>
+    <g font-size="20" font-weight="700">
+      <rect x="848" y="93" width="14" height="14" fill="#284c70"/>
+      <text x="872" y="107" fill="#284c70">ERFNet</text>
+      <circle cx="980" cy="100" r="8" fill="#007d76"/>
+      <text x="997" y="107" fill="#006962">EoMT</text>
+    </g>
+    <path d="M334 124V385 M449 124V385 M564 124V385 M679 124V385 M794 124V385" stroke="#cedce6" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <g transform="translate(0 150)" font-size="21">
+      <text x="32" y="7">RoadObstacle21</text>
+      <path d="M334 0H794" stroke="#dce6ee" stroke-width="2"/>
+      <path d="M346.47 0H721.64" stroke="#85bfbe" stroke-width="6"/>
+      <rect x="338.97" y="-7.5" width="15" height="15" fill="#284c70"/>
+      <circle cx="721.64" cy="0" r="9" fill="#007d76"/>
+      <text x="938" y="7" text-anchor="end" fill="#284c70">2.71%</text>
+      <text x="1048" y="7" text-anchor="end" font-weight="700" fill="#006962">84.27%</text>
+    </g>
+    <g transform="translate(0 202)" font-size="21">
+      <text x="32" y="7">RoadAnomaly21</text>
+      <path d="M334 0H794" stroke="#dce6ee" stroke-width="2"/>
+      <path d="M467.86 0H654.16" stroke="#85bfbe" stroke-width="6"/>
+      <rect x="460.36" y="-7.5" width="15" height="15" fill="#284c70"/>
+      <circle cx="654.16" cy="0" r="9" fill="#007d76"/>
+      <text x="938" y="7" text-anchor="end" fill="#284c70">29.10%</text>
+      <text x="1048" y="7" text-anchor="end" font-weight="700" fill="#006962">69.60%</text>
+    </g>
+    <g transform="translate(0 254)" font-size="21">
+      <text x="32" y="7">Road Anomaly</text>
+      <path d="M334 0H794" stroke="#dce6ee" stroke-width="2"/>
+      <path d="M391.13 0H646.66" stroke="#85bfbe" stroke-width="6"/>
+      <rect x="383.63" y="-7.5" width="15" height="15" fill="#284c70"/>
+      <circle cx="646.66" cy="0" r="9" fill="#007d76"/>
+      <text x="938" y="7" text-anchor="end" fill="#284c70">12.42%</text>
+      <text x="1048" y="7" text-anchor="end" font-weight="700" fill="#006962">67.97%</text>
+    </g>
+    <g transform="translate(0 306)" font-size="21">
+      <text x="32" y="7">Fishyscapes Static</text>
+      <path d="M334 0H794" stroke="#dce6ee" stroke-width="2"/>
+      <path d="M368.36 0H620.86" stroke="#85bfbe" stroke-width="6"/>
+      <rect x="360.86" y="-7.5" width="15" height="15" fill="#284c70"/>
+      <circle cx="620.86" cy="0" r="9" fill="#007d76"/>
+      <text x="938" y="7" text-anchor="end" fill="#284c70">7.47%</text>
+      <text x="1048" y="7" text-anchor="end" font-weight="700" fill="#006962">62.36%</text>
+    </g>
+    <g transform="translate(0 358)" font-size="21">
+      <text x="32" y="7">Fishyscapes Lost &amp; Found</text>
+      <path d="M334 0H794" stroke="#dce6ee" stroke-width="2"/>
+      <path d="M342.05 0H411.51" stroke="#85bfbe" stroke-width="6"/>
+      <rect x="334.55" y="-7.5" width="15" height="15" fill="#284c70"/>
+      <circle cx="411.51" cy="0" r="9" fill="#007d76"/>
+      <text x="938" y="7" text-anchor="end" fill="#284c70">1.75%</text>
+      <text x="1048" y="7" text-anchor="end" font-weight="700" fill="#006962">16.85%</text>
+    </g>
+  </g>
+</svg>

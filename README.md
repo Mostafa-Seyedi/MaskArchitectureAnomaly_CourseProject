@@ -1,124 +1,50 @@
-# Mask Architecture for Road Scene Understanding
+# Road scene segmentation and anomaly detection
 
-This repository contains our work for the **Comprehensive Road Scene Understanding for Autonomous Driving** project.
+Can a model that labels roads, cars and pedestrians also spot an object it has never learned to name? We compared **ERFNet** and **EoMT** on five road anomaly validation sets and fine-tuned a COCO-pretrained EoMT model on Cityscapes.
 
-The project focuses on semantic segmentation, panoptic segmentation, and anomaly segmentation for road scenes using **ERFNet** and **EoMT**-based mask architectures.
+[![A Cityscapes street scene, its semantic prediction and its panoptic prediction](segmentation-example.png)](step_04.ipynb)
 
-## Team Members
+*Look at the parked cars. The semantic mask in the center labels them all as cars. The panoptic mask on the right separates them by color. [See the three validation examples](step_04.ipynb).*
 
-| Name | Student ID |
-|---|---|
-| Seyedmostafa Seyedi | s352883 |
-| Soroush Khayyami | s358823 |
-| Cristian Sician | s362986 |
-| Fatemeh Saleh | s344410 |
+## Detecting unfamiliar objects
 
-## Overview
+With the same pixel scoring rule, the Cityscapes-trained EoMT model beat ERFNet on **all five validation sets**. The largest gap was on RoadObstacle21, where EoMT reached **84.27%** average precision and ERFNet reached **2.71%**.
 
-The main goal of this project is to study and evaluate segmentation models for autonomous driving scenarios, with special attention to detecting anomalous or out-of-distribution objects in road scenes.
+[![EoMT outscored ERFNet on all five sets. Its average precision ranged from 16.85% on Fishyscapes Lost and Found to 84.27% on RoadObstacle21.](anomaly-comparison.svg)](step_07.ipynb)
 
-Our work includes:
+We scored each pixel using one minus the maximum softmax probability (MSP). [Step 7](step_07.ipynb) reports average precision as AuPRC and also measures the false positive rate at 95% recall. The evaluation skips images without labeled anomaly pixels.
 
-- Comparing EoMT models trained on **Cityscapes** and **COCO**
-- Fine-tuning the COCO-trained EoMT model on Cityscapes
-- Evaluating semantic segmentation performance using mIoU
-- Implementing pixel-based anomaly segmentation baselines with ERFNet
-- Implementing mask-based anomaly segmentation baselines with EoMT
-- Testing post-hoc anomaly methods such as MSP, MaxLogit, MaxEntropy, RbA, and temperature scaling
+On Fishyscapes Lost & Found, [the fine-tuned COCO model](Step_08.ipynb) achieved higher MSP average precision than the Cityscapes model (58.67% vs. 16.85%). At 95% recall, it also flagged far more normal pixels as anomalies (79.86% vs. 10.18%).
 
-## Repository Structure
+## Adapting EoMT to Cityscapes
 
-```text
-.
-├── eomt/              # EoMT source code, configurations, and checkpoints
-├── eval/              # Evaluation and visualization tools for segmentation and anomaly detection
-├── trained_models/    # Pretrained ERFNet models used for baseline evaluation
-├── Step_04.ipynb      # EoMT model comparison on Cityscapes and COCO
-├── Step_05.ipynb      # Fine-tuning the COCO-trained EoMT model
-├── step_07.ipynb      # Pixel-based anomaly segmentation baselines
-├── Step_08.ipynb      # Mask-based anomaly segmentation baselines
-└── README.md
-```
+We replaced the COCO classification head and fine-tuned the model using PyTorch, AdamW and mixed precision. The [10-epoch training log](Step_05.ipynb) shows a peak of **75.39% mean intersection over union (mIoU)** at epoch 8 across 19 classes on 500 validation images. The [Cityscapes reference model](step_04.ipynb) scored 81.68%.
 
-## Project Steps
+The shorter experiment in Step 5 reports 65.72% mIoU with just the prediction heads and 71.78% after unfreezing the last four transformer blocks. We evaluated the original COCO model separately on eight shared classes in Step 4.
 
-### 1. Semantic Segmentation
+## Explore the experiments
 
-We studied **ERFNet** as a real-time semantic segmentation baseline for road-scene understanding.
+| Notebook | What to look for |
+| --- | --- |
+| [04 · Model comparison](step_04.ipynb) | Semantic and panoptic predictions, shared-class mapping and per-class IoU |
+| [05 · Fine-tuning](Step_05.ipynb) | Training checkpoints, validation scores and progressive unfreezing |
+| [07 · Pixel scores](step_07.ipynb) | MSP, MaxLogit and entropy for ERFNet and EoMT |
+| [08 · Mask-based models](Step_08.ipynb) | Cached predictions for three EoMT checkpoints, RbA and temperature scaling |
 
-### 2. Panoptic and Instance Segmentation
+<details>
+<summary>Run the notebooks in Google Colab</summary>
 
-We reviewed the differences between semantic, instance, and panoptic segmentation to understand how different segmentation tasks represent objects and scene regions.
+1. Make a copy of the notebook, select a GPU runtime and review the setup cells. They clone the original course repository. To use this version, replace the clone URL with `https://github.com/Mostafa-Seyedi/MaskArchitectureAnomaly_CourseProject.git`.
+2. Update the Google Drive paths under `MLDL_NewVersionProject` for your data and weights. Steps 4 and 5 use [Cityscapes](https://www.cityscapes-dataset.com/). Steps 7 and 8 use `Validation_Dataset.zip` from the [evaluation guide](eval/README.md).
+3. The [ERFNet weights](trained_models/) are included. Supply the EoMT checkpoints for the models you want to run (`eomt_cityscapes.bin`, `eomt_coco.bin` or `checkpoints_2/finetune_coco_best.bin`). See the [EoMT dependencies](eomt/requirements.txt) for Step 7's second model.
+4. On a fresh Step 8 run, skip the two cache cleanup cells immediately before “Load Models One at a Time”. They delete saved files. Run the model inference section before evaluating the cached scores.
 
-### 3. Mask Architectures
+</details>
 
-We studied modern mask-based segmentation architectures, including **MaskFormer**, **Mask2Former**, **DINOv2**, and **EoMT**.
+## Team and references
 
-### 4. EoMT Model Comparison
+Seyed Mostafa Seyedi, Soroush Khayyami, Cristian Sician and Fatemeh Saleh completed this course project using the supplied [ERFNet evaluation code](eval/) and [EoMT implementation](eomt/).
 
-We compared two pretrained EoMT models:
+### Course briefs
 
-- EoMT trained on **Cityscapes**
-- EoMT trained on **COCO**
-
-The comparison was performed on the Cityscapes validation set while considering the difference between the two datasets and their class spaces.
-
-### 5. Fine-Tuning
-
-We fine-tuned the COCO-trained EoMT model on the Cityscapes training set for semantic segmentation.
-
-The fine-tuned model was evaluated on the Cityscapes validation set and compared with the original Cityscapes-trained EoMT model.
-
-### 6. Anomaly Segmentation
-
-We studied anomaly segmentation for road scenes, focusing on detecting unknown or out-of-distribution objects in autonomous driving environments.
-
-### 7. Pixel-Based Baselines
-
-We implemented pixel-based anomaly segmentation baselines using ERFNet.
-
-The evaluated post-hoc methods include:
-
-- MSP
-- MaxLogit
-- MaxEntropy
-
-### 8. Mask-Based Baselines
-
-We evaluated EoMT for anomaly segmentation using mask-based methods.
-
-The evaluated methods include:
-
-- MSP
-- MaxLogit
-- MaxEntropy
-- RbA
-- Temperature scaling
-
-## Notebooks
-
-| Notebook | Description |
-|---|---|
-| `Step_04.ipynb` | Comparison of Cityscapes-trained and COCO-trained EoMT models |
-| `Step_05.ipynb` | Fine-tuning the COCO-trained EoMT model on Cityscapes |
-| `step_07.ipynb` | Pixel-based anomaly segmentation baselines using ERFNet |
-| `Step_08.ipynb` | Mask-based anomaly segmentation baselines using EoMT |
-
-## Folders
-
-| Folder | Description |
-|---|---|
-| `eomt/` | EoMT source code, configurations, and pretrained checkpoints |
-| `eval/` | Tools for evaluation, visualization, and anomaly segmentation |
-| `trained_models/` | Pretrained ERFNet models used for baseline evaluation |
-
-## Project Links
-
-- [Mask Architecture Anomaly Segmentation for Road Scenes](https://drive.google.com/file/d/1Vz08DHsP_mojpCTAQTR6NHVq-2rEqAZM/view?usp=sharing)
-- [Comprehensive Road Scene Understanding for Autonomous Driving](https://drive.google.com/file/d/1tq5F_j_8O2vlGWbkU1ayPjYvCml1VEwr/view?usp=sharing)
-
-## Acknowledgement
-
-This project was developed as part of the road scene understanding and anomaly segmentation assignment.
-
-The repository builds on the provided ERFNet and EoMT codebases for training, evaluation, visualization, and baseline comparison.
+[Mask Architecture Anomaly Segmentation for Road Scenes](https://drive.google.com/file/d/1Vz08DHsP_mojpCTAQTR6NHVq-2rEqAZM/view?usp=sharing) · [Comprehensive Road Scene Understanding for Autonomous Driving](https://drive.google.com/file/d/1tq5F_j_8O2vlGWbkU1ayPjYvCml1VEwr/view?usp=sharing)
